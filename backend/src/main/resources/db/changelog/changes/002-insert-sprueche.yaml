@@ -1,0 +1,65 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-insert-sprueche
+      author: hackathon
+      changes:
+        - insert:
+            tableName: spruch
+            columns:
+              - column:
+                  name: spruch
+                  value: "Der frühe Vogel fängt den Wurm."
+        - insert:
+            tableName: spruch
+            columns:
+              - column:
+                  name: spruch
+                  value: "Wer nicht wagt, der nicht gewinnt."
+        - insert:
+            tableName: spruch
+            columns:
+              - column:
+                  name: spruch
+                  value: "Lächle, und die Welt lächelt zurück."
+        - insert:
+            tableName: spruch
+            columns:
+              - column:
+                  name: spruch
+                  value: "Auch eine Reise von tausend Meilen beginnt mit dem ersten Schritt."
+        - insert:
+            tableName: spruch
+            columns:
+              - column:
+                  name: spruch
+                  value: "In der Ruhe liegt die Kraft."
+        - insert:
+            tableName: spruch
+            columns:
+              - column:
+                  name: spruch
+                  value: "Jeder Tag ist eine neue Chance."
+        - insert:
+            tableName: spruch
+            columns:
+              - column:
+                  name: spruch
+                  value: "Es ist nicht wenig Zeit, die wir haben, sondern viel Zeit, die wir nicht nutzen."
+        - insert:
+            tableName: spruch
+            columns:
+              - column:
+                  name: spruch
+                  value: "Wer immer tut, was er schon kann, bleibt immer das, was er schon ist."
+        - insert:
+            tableName: spruch
+            columns:
+              - column:
+                  name: spruch
+                  value: "Glück ist das Einzige, was sich verdoppelt, wenn man es teilt."
+        - insert:
+            tableName: spruch
+            columns:
+              - column:
+                  name: spruch
+                  value: "Morgen ist auch noch ein Tag."

@@ -1,0 +1,20 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-spruch-table
+      author: hackathon
+      changes:
+        - createTable:
+            tableName: spruch
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: spruch
+                  type: VARCHAR(500)
+                  constraints:
+                    nullable: false
