@@ -1,61 +1,38 @@
 package de.adesso.hackathon.quiz;
 
-import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
-import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
-import static com.tngtech.archunit.library.Architectures.layeredArchitecture;
+import static com.tngtech.archunit.library.GeneralCodingRules.NO_CLASSES_SHOULD_ACCESS_STANDARD_STREAMS;
+import static com.tngtech.archunit.library.GeneralCodingRules.NO_CLASSES_SHOULD_USE_FIELD_INJECTION;
+import static com.tngtech.archunit.library.GeneralCodingRules.NO_CLASSES_SHOULD_USE_JAVA_UTIL_LOGGING;
+import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
 
 import com.tngtech.archunit.core.importer.ImportOption;
 import com.tngtech.archunit.junit.AnalyzeClasses;
 import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchRule;
-import org.springframework.data.repository.Repository;
-import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RestController;
 
 /**
- * Erzwingt die Schichtenarchitektur des Backends:
- * <ul>
- *   <li>Controller greifen nur auf Services zu.</li>
- *   <li>Services greifen auf Repositories zu.</li>
- *   <li>Repositories werden nur von Services verwendet.</li>
- *   <li>Entities verlassen die Service-Schicht nicht; Controller arbeiten mit DTOs.</li>
- * </ul>
+ * Allgemeine Regeln, unabhängig von der gewählten Architektur.
+ * Eigene Architekturregeln (aus euren ADRs) gehören hier dazu.
  */
 @AnalyzeClasses(packages = "de.adesso.hackathon.quiz", importOptions = ImportOption.DoNotIncludeTests.class)
 class ArchitectureTest {
 
-	private static final String CONTROLLER = "de.adesso.hackathon.quiz.controller..";
-	private static final String SERVICE = "de.adesso.hackathon.quiz.service..";
-	private static final String REPOSITORY = "de.adesso.hackathon.quiz.repository..";
-	private static final String ENTITY = "de.adesso.hackathon.quiz.entity..";
-
+	/** Pakete unterhalb von de.adesso.hackathon.quiz dürfen sich nicht gegenseitig zyklisch verwenden. */
 	@ArchTest
-	static final ArchRule schichtenWerdenEingehalten = layeredArchitecture()
-			.consideringOnlyDependenciesInLayers()
-			.layer("Controller").definedBy(CONTROLLER)
-			.layer("Service").definedBy(SERVICE)
-			.layer("Repository").definedBy(REPOSITORY)
-			.whereLayer("Controller").mayNotBeAccessedByAnyLayer()
-			.whereLayer("Service").mayOnlyBeAccessedByLayers("Controller")
-			.whereLayer("Repository").mayOnlyBeAccessedByLayers("Service");
+	static final ArchRule keineZyklenZwischenPaketen = slices()
+			.matching("de.adesso.hackathon.quiz.(*)..")
+			.should().beFreeOfCycles()
+			.allowEmptyShould(true);
 
+	/** Abhängigkeiten per Konstruktor, nicht per @Autowired auf Feldern. */
 	@ArchTest
-	static final ArchRule controllerVerwendenKeineEntities = noClasses()
-			.that().resideInAPackage(CONTROLLER)
-			.should().dependOnClassesThat().resideInAPackage(ENTITY);
+	static final ArchRule keineFieldInjection = NO_CLASSES_SHOULD_USE_FIELD_INJECTION;
 
+	/** Kein System.out / System.err – Logging über SLF4J. */
 	@ArchTest
-	static final ArchRule controllerLiegenImControllerPaket = classes()
-			.that().areAnnotatedWith(RestController.class)
-			.should().resideInAPackage(CONTROLLER);
+	static final ArchRule keinSystemOut = NO_CLASSES_SHOULD_ACCESS_STANDARD_STREAMS;
 
+	/** Kein java.util.logging – Logging über SLF4J. */
 	@ArchTest
-	static final ArchRule servicesLiegenImServicePaket = classes()
-			.that().areAnnotatedWith(Service.class)
-			.should().resideInAPackage(SERVICE);
-
-	@ArchTest
-	static final ArchRule repositoriesLiegenImRepositoryPaket = classes()
-			.that().areAssignableTo(Repository.class)
-			.should().resideInAPackage(REPOSITORY);
+	static final ArchRule keinJavaUtilLogging = NO_CLASSES_SHOULD_USE_JAVA_UTIL_LOGGING;
 }

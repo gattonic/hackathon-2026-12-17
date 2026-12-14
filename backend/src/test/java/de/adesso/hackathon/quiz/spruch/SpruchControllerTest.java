@@ -1,9 +1,6 @@
-package de.adesso.hackathon.quiz.controller;
+package de.adesso.hackathon.quiz.spruch;
 
 import static org.assertj.core.api.Assertions.assertThat;
-
-import de.adesso.hackathon.quiz.dto.SpruchDto;
-import de.adesso.hackathon.quiz.repository.SpruchRepository;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

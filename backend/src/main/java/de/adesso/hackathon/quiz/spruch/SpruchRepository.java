@@ -1,6 +1,4 @@
-package de.adesso.hackathon.quiz.repository;
-
-import de.adesso.hackathon.quiz.entity.Spruch;
+package de.adesso.hackathon.quiz.spruch;
 
 import java.util.Optional;
 

@@ -28,7 +28,7 @@ npm run build
 
 ```sh
 npm run test:unit
-npx playwright install   # nur beim ersten Mal
+npx playwright install chromium   # nur beim ersten Mal
 npm run test:e2e
 npm run lint
 ```

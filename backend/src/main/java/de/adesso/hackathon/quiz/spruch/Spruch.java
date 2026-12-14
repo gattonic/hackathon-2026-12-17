@@ -1,4 +1,4 @@
-package de.adesso.hackathon.quiz.entity;
+package de.adesso.hackathon.quiz.spruch;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

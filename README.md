@@ -42,3 +42,25 @@ Läuft auf http://localhost:5173. Der Vite-Dev-Server leitet Anfragen an `/sprue
 cd backend && ./gradlew test     # inkl. Architekturtest (ArchUnit)
 cd ui && npm run test:unit
 ```
+
+### End-to-End-Tests (Playwright)
+
+Die E2E-Tests liegen in `ui/e2e/`. Playwright startet den Vite-Dev-Server selbst bzw. nutzt einen bereits laufenden. Das Backend startet es **nicht**: Tests, die das echte Backend aufrufen, brauchen ein laufendes Backend (siehe „Backend starten“).
+
+Die Tests laufen in Chromium. Einmalig installieren:
+
+```sh
+cd ui
+npx playwright install chromium
+```
+
+Tests ausführen:
+
+```sh
+cd ui
+npm run test:e2e                              # alle Tests
+npm run test:e2e -- e2e/spruch.spec.ts        # nur eine Datei
+npm run test:e2e -- --ui                      # interaktiver UI-Modus
+```
+
+Lokal öffnen sich dabei Browserfenster. Schlägt ein Test fehl, öffnet Playwright einen HTML-Report im Browser; erneut anzeigen mit `npx playwright show-report`.
