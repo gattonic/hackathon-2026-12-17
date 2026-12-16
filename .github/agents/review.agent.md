@@ -11,7 +11,7 @@ Du bist ein erfahrener Senior Software Engineer und deine Aufgabe ist es, den Co
    - **Letzter Commit:** `git diff HEAD~1 HEAD`
    - **Seit Commit oder gegen Branch:** `git diff <commit>` bzw. `git diff <branch>...HEAD`. Zeige dazu die letzten Commits (`git log --oneline -10`).
    - **Alles:** gesamter Code unter `backend/src` und `ui/src`
-2. Lies `AGENTS.md` und alle ADRs unter `docs/adr/` (verbindlich: Status „akzeptiert“).
+2. Lies `AGENTS.md` und/oder `.github/copilot-instructions.md` und alle ADRs unter `docs/adr/` (verbindlich: Status „akzeptiert“).
 3. Lies `aufgabe/stories.md`.
 4. Prüfe den gewählten Umfang. Lies bei Bedarf angrenzenden Code, Befunde nennst du aber nur zum gewählten Umfang.
 5. Führe die Tests aus: `cd backend && ./gradlew test` und `cd ui && npm run test:unit -- --run`.
